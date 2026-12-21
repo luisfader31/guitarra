@@ -4,30 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Guitarra con tus canciones</title>
-<meta name="claude:search" content="Curso de guitarra en siete niveles, de lo más básico a lo avanzado, armado con las canciones de un autor como repertorio, en español, ruso e italiano. Cada canción tiene capo, acordes con diagramas, progresión, tempo, ritmo sugerido y un botón que toca la progresión. Parecido a un método de guitarra o un cancionero con lecciones.">
+<meta name="claude:search" content="Curso de guitarra en siete niveles, de lo más básico a lo avanzado, armado con las canciones de un autor como repertorio, en español, ruso e italiano, con estilos visuales inspirados en guitarristas famosos. Cada canción tiene capo, acordes con diagramas, progresión, tempo, ritmo sugerido y un botón que toca la progresión. Parecido a un método de guitarra o un cancionero con lecciones.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&family=Lobster&family=Playfair+Display:ital,wght@1,700&family=Rubik+Mono+One&family=Russo+One&family=Poiret+One&family=Alegreya:wght@800&family=Comfortaa:wght@700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1a0b12);--ink:light-dark(#1d0f15,#f6edf0);--mute:light-dark(#6b5560,#bfa9b2);
 --wine:#5e1430;--wine2:light-dark(#f7eaee,#2a121c);--pink:#e0517a;--sky:light-dark(#22688a,#7cc3e3);
---line:light-dark(#ead9df,#3d2230);--card:light-dark(#fff,#221019)}
+--line:light-dark(#ead9df,#3d2230);--card:light-dark(#fff,#221019);
+--hero:#5e1430;--htx:#fff;--hsub:#f5dbe4;--on:#fff;--fh:"Familjen Grotesk",Inter,sans-serif;--fhw:700;--fhs:normal;--photo:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:var(--fh);font-weight:var(--fhw);font-style:var(--fhs);line-height:1.05;margin:0}
 h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
 a{color:var(--sky)}
 .band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .in{max-width:1240px;margin:0 auto}
-.hero{background:#5e1430;color:#fff;padding-bottom:0}
+.hero{background:var(--hero);color:var(--htx);padding-bottom:0}
 .hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
-.hero p{font-size:18px;max-width:34em;color:#f5dbe4}
+.hero p{font-size:18px;max-width:34em;color:var(--hsub)}
 .hero .facts{display:flex;flex-wrap:wrap;gap:28px;margin:22px 0 28px}
-.facts b{display:block;font:700 40px/1 "Familjen Grotesk",sans-serif;color:#fff}
-.facts span{font-size:14px;color:#f0c6d4}
+.facts b{display:block;font:var(--fhs) var(--fhw) 40px/1 var(--fh);color:var(--htx)}
+.facts span{font-size:14px;color:var(--hsub)}
 .hero-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;object-position:center;border-radius:20px;box-shadow:0 12px 35px #220a1950}
 .hero{padding-bottom:clamp(28px,4vw,60px)}
 /* Editorial course photography */
@@ -53,14 +54,14 @@ nav.scroll{overflow-x:auto;scrollbar-width:thin}
 @media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
 nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
 nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--wine2);font-weight:500;font-size:15px}
-nav a:hover,nav a:focus-visible{background:var(--pink);color:#fff}
+nav a:hover,nav a:focus-visible{background:var(--pink);color:var(--on)}
 @media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:22px}
 .how p{margin:.4em 0 0;color:var(--mute)}
 .note{font-size:14px;color:var(--mute);margin-top:22px;max-width:62em}
 .lvl:nth-of-type(even){background:var(--wine2)}
 .lhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
-.num{font:700 64px/0.9 "Familjen Grotesk",sans-serif;color:var(--pink)}
+.num{font:var(--fhs) var(--fhw) 64px/0.9 var(--fh);color:var(--pink)}
 .lhead p{margin:.6em 0 0;max-width:62em}
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin:22px 0 26px;padding:0;list-style:none}
 .skills li{padding-left:20px;position:relative}
@@ -72,18 +73,18 @@ nav a:hover,nav a:focus-visible{background:var(--pink);color:#fff}
 .src{font-size:14px;color:var(--mute)}
 .meta{display:flex;flex-wrap:wrap;gap:6px}
 .meta span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--wine2);color:var(--ink)}
-.meta .capo{background:var(--pink);color:#fff;font-weight:600}
+.meta .capo{background:var(--pink);color:var(--on);font-weight:600}
 .diags{display:flex;flex-wrap:wrap;gap:4px}
 .diags svg{width:64px;height:auto}
-.prog{font:600 17px/1.5 "Familjen Grotesk",sans-serif;letter-spacing:.01em}
+.prog{font:600 17px/1.5 var(--fh);letter-spacing:.01em}
 .prog small{display:block;font:400 13px Inter,sans-serif;color:var(--mute)}
 .learn{font-size:15px;margin:0}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
 button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--wine);color:#fff;cursor:pointer}
-button.on{background:var(--pink)}
+button.on{background:var(--pink);color:var(--on)}
 button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 label.done{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
-label.done input{width:20px;height:20px;accent-color:#e0517a}
+label.done input{width:20px;height:20px;accent-color:var(--pink)}
 .drill{background:var(--card);border-left:4px solid var(--sky);padding:12px 16px;margin:0 0 22px;border-radius:0 10px 10px 0;max-width:62em}
 .drill b{color:var(--sky)}
 .lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
@@ -91,19 +92,36 @@ label.done input{width:20px;height:20px;accent-color:#e0517a}
 .rh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
 .rh div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .beats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin:10px 0 6px;text-align:center}
-.beats i{font-style:normal;font:700 20px/1.6 "Familjen Grotesk",sans-serif;background:var(--wine2);border-radius:6px}
-.beats i.a{background:var(--pink);color:#fff}
+.beats i{font-style:normal;font:700 20px/1.6 var(--fh);background:var(--wine2);border-radius:6px}
+.beats i.a{background:var(--pink);color:var(--on)}
 .beats em{font-style:normal;font-size:12px;color:var(--mute)}
 pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;overflow-x:auto}
 .plan{display:grid;gap:8px;margin-top:18px}
 .plan div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
-.plan i{display:block;height:26px;border-radius:6px;background:var(--pink);font-style:normal;color:#fff;font-size:13px;padding:3px 10px;white-space:nowrap;overflow:hidden}
+.plan i{display:block;height:26px;border-radius:6px;background:var(--pink);font-style:normal;color:var(--on);font-size:13px;padding:3px 10px;white-space:nowrap;overflow:hidden}
 #prog{font-weight:600}
 .langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:18px}
-.langs button{background:transparent;border:1px solid #f0c6d4;color:#fff}
-.langs button[aria-pressed=true]{background:#e0517a;border-color:#e0517a}
-footer{background:#5e1430;color:#f5dbe4}
-footer a{color:#fff}
+.langs button,.skins button{background:transparent;border:1px solid var(--hsub);color:var(--htx);min-height:40px}
+.langs button[aria-pressed=true],.skins button[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:var(--on)}
+.skins{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px}
+.skins>span{font-size:14px;color:var(--hsub);margin-right:4px}
+.skins button{display:inline-flex;align-items:center;gap:7px;font-size:14px;padding:0 12px}
+.skins i{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:7px 0 0 -1px var(--b)}
+#skin-d{font-size:14px;color:var(--hsub);margin:0 0 20px}
+.hero-photo,.level-photo,.section-photo{filter:var(--photo)}
+:root[data-skin]:not([data-skin=vendimia]){color-scheme:var(--cs)}
+:root[data-skin=santana]{--cs:light;--bg:#fff3e3;--ink:#2a0d22;--mute:#6e4b5a;--wine:#b0124f;--wine2:#ffe2c4;--pink:#e85d04;--sky:#0f7f81;--line:#f3c9a0;--card:#fffaf3;--hero:linear-gradient(135deg,#9e0f48,#e85d04);--htx:#fff;--hsub:#ffe8d6;--on:#fff;--fh:Lobster,cursive;--fhw:400;--fhs:normal;--photo:saturate(1.35) hue-rotate(-8deg)}
+:root[data-skin=paco]{--cs:dark;--bg:#0d0b0b;--ink:#f4ece1;--mute:#b9aea2;--wine:#b3121b;--wine2:#191313;--pink:#d7262f;--sky:#e2c99a;--line:#3a2d2a;--card:#151111;--hero:#000;--htx:#f4ece1;--hsub:#cdbfae;--on:#fff;--fh:"Playfair Display",Georgia,serif;--fhw:700;--fhs:italic;--photo:contrast(1.15) saturate(.75)}
+:root[data-skin=hendrix]{--cs:dark;--bg:#1a0b2e;--ink:#fbeefc;--mute:#c7b1d6;--wine:#7b2cbf;--wine2:#24103f;--pink:#ffb703;--sky:#4cc9f0;--line:#3c1f63;--card:#211038;--hero:linear-gradient(135deg,#5a189a,#d61f7a 60%,#ff9e00);--htx:#fff;--hsub:#ffe4f3;--on:#1a0b2e;--fh:"Rubik Mono One",sans-serif;--fhw:400;--fhs:normal;--photo:saturate(1.5) contrast(1.1)}
+:root[data-skin=kino]{--cs:dark;--bg:#0a0a0a;--ink:#eeeeee;--mute:#a5a5a5;--wine:#c1121f;--wine2:#161616;--pink:#e01e2b;--sky:#ffffff;--line:#333;--card:#121212;--hero:#c1121f;--htx:#fff;--hsub:#ffd9dc;--on:#fff;--fh:"Russo One",sans-serif;--fhw:400;--fhs:normal;--photo:grayscale(1) contrast(1.25)}
+:root[data-skin=django]{--cs:light;--bg:#f5efe0;--ink:#141414;--mute:#5b5345;--wine:#141414;--wine2:#ebe1c9;--pink:#a87a22;--sky:#1f4e5f;--line:#d8cba8;--card:#fbf7ec;--hero:#141414;--htx:#f5efe0;--hsub:#d8c79c;--on:#fff;--fh:"Poiret One",Georgia,serif;--fhw:400;--fhs:normal;--photo:sepia(.6) contrast(1.05)}
+:root[data-skin=yupanqui]{--cs:light;--bg:#f3e7d3;--ink:#2b1a10;--mute:#6d5440;--wine:#8c2f1b;--wine2:#ead4b2;--pink:#c2410c;--sky:#1e3a5f;--line:#d9bf98;--card:#fbf4e8;--hero:#3b2416;--htx:#f3e7d3;--hsub:#e2c9a3;--on:#fff;--fh:Alegreya,Georgia,serif;--fhw:800;--fhs:normal;--photo:sepia(.25) saturate(.9)}
+:root[data-skin=baden]{--cs:light;--bg:#fdfaf2;--ink:#0d2b2b;--mute:#4f6b68;--wine:#00695c;--wine2:#e6f3ef;--pink:#f4a300;--sky:#0077b6;--line:#cfe3dc;--card:#fff;--hero:#00695c;--htx:#fff;--hsub:#d3efe8;--on:#0d2b2b;--fh:Comfortaa,sans-serif;--fhw:700;--fhs:normal;--photo:none}
+:root[data-skin=hendrix] h1,:root[data-skin=hendrix] h2{letter-spacing:-.02em;line-height:1.15}
+:root[data-skin=hendrix] h1{font-size:clamp(28px,4.6vw,44px)}:root[data-skin=hendrix] h2{font-size:clamp(22px,3vw,32px)}
+
+footer{background:var(--hero);color:var(--hsub)}
+footer a{color:var(--htx)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -114,6 +132,8 @@ footer a{color:#fff}
   <div class="langs" role="group" aria-label="Idioma / Язык / Lingua">
    <button type="button" data-lang="es" id="lang-es">Español</button><button type="button" data-lang="ru" id="lang-ru">Русский</button><button type="button" data-lang="it" id="lang-it">Italiano</button>
   </div>
+  <div class="skins" role="group" id="skins"></div>
+  <p id="skin-d"></p>
   <div class="hgrid">
   <div>
    <h1 data-t="title"></h1>
@@ -375,17 +395,17 @@ function keyName(k,U){let n=U.notes[k[0]];return n+" "+(k[1]==="m"?U.min:U.maj)}
 function diag(n,U){
  const f=SH[n],w=72,h=96,x0=12,dx=10,y0=24,dy=15,lb=LAB[n]||n;
  const used=f.filter(v=>v>0),mx=Math.max(...used,1),mn=Math.min(...used,99),st=mx>4?mn:1;
- let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${U.chord} ${lb}"><text x="${w/2}" y="13" text-anchor="middle" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="13" fill="currentColor">${lb}</text>`;
+ let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${U.chord} ${lb}"><text x="${w/2}" y="13" text-anchor="middle" style="font-family:var(--fh)" font-weight="700" font-size="13" fill="currentColor">${lb}</text>`;
  if(st>1)s+=`<text x="2" y="${y0+dy/2+4}" font-size="9" fill="currentColor">${st}</text>`;
  s+=`<g stroke="currentColor" opacity=".55">`;
  for(let i=0;i<6;i++)s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+4*dy}"/>`;
  for(let j=0;j<5;j++)s+=`<line x1="${x0}" y1="${y0+j*dy}" x2="${x0+5*dx}" y2="${y0+j*dy}" ${j==0&&st==1?'stroke-width="3" opacity="1"':''}/>`;
  s+=`</g>`;
- if(BAR[n]){const r=BAR[n]-st,ss=f.map((v,i)=>v===BAR[n]?i:-1).filter(i=>i>=0);s+=`<rect x="${x0+ss[0]*dx-4}" y="${y0+r*dy+dy/2-4}" width="${(ss[ss.length-1]-ss[0])*dx+8}" height="8" rx="4" fill="#e0517a"/>`}
+ if(BAR[n]){const r=BAR[n]-st,ss=f.map((v,i)=>v===BAR[n]?i:-1).filter(i=>i>=0);s+=`<rect x="${x0+ss[0]*dx-4}" y="${y0+r*dy+dy/2-4}" width="${(ss[ss.length-1]-ss[0])*dx+8}" height="8" rx="4" style="fill:var(--pink)"/>`}
  f.forEach((v,i)=>{const x=x0+i*dx;
   if(v<0)s+=`<text x="${x}" y="${y0-4}" text-anchor="middle" font-size="9" fill="currentColor">x</text>`;
   else if(v==0)s+=`<circle cx="${x}" cy="${y0-7}" r="3" fill="none" stroke="currentColor"/>`;
-  else if(v!==BAR[n])s+=`<circle cx="${x}" cy="${y0+(v-st)*dy+dy/2}" r="4.5" fill="#e0517a"/>`;});
+  else if(v!==BAR[n])s+=`<circle cx="${x}" cy="${y0+(v-st)*dy+dy/2}" r="4.5" style="fill:var(--pink)"/>`;});
  return s+`</svg>`;
 }
 let done={};try{done=JSON.parse(localStorage.getItem("gtr-done")||"{}")}catch(e){}
@@ -422,7 +442,7 @@ function render(){
  $("plan-bars").innerHTML=PL.map(([n,w,s])=>`<div><span>${esc(U.lvl)} ${n}</span><i style="margin-left:${s/26*100}%;width:${w/26*100}%">${w} ${esc(U.wk)}</i></div>`).join("");
  let acc=0;$("session").innerHTML=SEM.map((m,i)=>{const h=`<div><span>${esc(U.ses[i])}</span><i style="margin-left:${acc/25*100}%;width:${m/25*100}%">${m} min</i></div>`;acc+=m;return h}).join("");
  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
- bind();upd();
+ bind();upd();drawSkins();
 }
 // ---------- Sonido ----------
 const OPEN=[40,45,50,55,59,64];let ac=null,timer=null,cur=null;const cache={};
@@ -442,6 +462,17 @@ function pick(){let q="";try{q=new URLSearchParams(location.search).get("lang")|
  let saved="";try{saved=localStorage.getItem("gtr-lang")||""}catch(e){}
  const nav=(navigator.language||"es").slice(0,2);
  return [q,saved,nav].find(x=>UI[x])||"es"}
+const SK=[["vendimia","#5e1430","#e0517a"],["santana","#b0124f","#e85d04"],["paco","#000","#d7262f"],["hendrix","#7b2cbf","#ffb703"],["kino","#0a0a0a","#e01e2b"],["django","#141414","#a87a22"],["yupanqui","#3b2416","#c2410c"],["baden","#00695c","#f4a300"]];
+const SKT={
+es:{lab:"Estilo:",note:"Estilos inspirados en la época y la música de cada guitarrista; no son diseños oficiales.",vendimia:["Vendimia","Original: Mendoza, vino y tonada"],santana:["Santana","Rock latino de los 70: naranja, magenta y psicodelia"],paco:["Paco de Lucía","Flamenco: negro, rojo y tablao"],hendrix:["Hendrix","Psicodelia de los 60: violeta y amarillo ácido"],kino:["Kino · Víktor Tsoi","Rock soviético de los 80: negro, rojo y constructivismo"],django:["Django Reinhardt","Jazz manouche del París de los 30: art déco, negro y oro"],yupanqui:["Atahualpa Yupanqui","Folclore andino: tierra, lana y cielo de la puna"],baden:["Baden Powell","Bossa nova de Río de los 60: mar, arena y sol"]},
+ru:{lab:"Стиль:",note:"Стили вдохновлены эпохой и музыкой каждого гитариста; это не официальное оформление.",vendimia:["Вендимия","Исходный: Мендоса, вино и тонада"],santana:["Сантана","Латинский рок 70-х: оранжевый, пурпур и психоделия"],paco:["Пако де Лусия","Фламенко: чёрный, красный и таблао"],hendrix:["Хендрикс","Психоделия 60-х: фиолетовый и кислотно-жёлтый"],kino:["«Кино» · Виктор Цой","Советский рок 80-х: чёрный, красный и конструктивизм"],django:["Джанго Рейнхардт","Джаз-мануш Парижа 30-х: ар-деко, чёрный и золото"],yupanqui:["Атауальпа Юпанки","Андский фольклор: земля, шерсть и небо пуны"],baden:["Баден Пауэлл","Босса-нова Рио 60-х: море, песок и солнце"]},
+it:{lab:"Stile:",note:"Stili ispirati all'epoca e alla musica di ogni chitarrista; non sono grafiche ufficiali.",vendimia:["Vendemmia","Originale: Mendoza, vino e tonada"],santana:["Santana","Rock latino anni '70: arancio, magenta e psichedelia"],paco:["Paco de Lucía","Flamenco: nero, rosso e tablao"],hendrix:["Hendrix","Psichedelia anni '60: viola e giallo acido"],kino:["Kino · Viktor Tsoi","Rock sovietico anni '80: nero, rosso e costruttivismo"],django:["Django Reinhardt","Jazz manouche nella Parigi anni '30: art déco, nero e oro"],yupanqui:["Atahualpa Yupanqui","Folclore andino: terra, lana e cielo della puna"],baden:["Baden Powell","Bossa nova di Rio anni '60: mare, sabbia e sole"]}};
+let skin="vendimia";try{const v=localStorage.getItem("gtr-skin");if(SK.some(k=>k[0]===v))skin=v}catch(e){}
+function drawSkins(){const T=SKT[lang];document.documentElement.dataset.skin=skin;
+ $("skins").setAttribute("aria-label",T.lab);
+ $("skins").innerHTML=`<span>${esc(T.lab)}</span>`+SK.map(([id,a,b])=>`<button type="button" id="skin-${id}" data-skin="${id}" aria-pressed="${id===skin}" title="${esc(T[id][1])}"><i style="background:${a};--b:${b}"></i>${esc(T[id][0])}</button>`).join("");
+ $("skin-d").textContent=T[skin][1]+". "+T.note;
+ document.querySelectorAll("button[data-skin]").forEach(b=>b.addEventListener("click",()=>{skin=b.dataset.skin;try{localStorage.setItem("gtr-skin",skin)}catch(e){}drawSkins()}));}
 lang=pick();
 document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("gtr-lang",lang)}catch(e){}render()}));
 render();
