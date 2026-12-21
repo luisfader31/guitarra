@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guitarra con tus canciones</title>
+<meta name="claude:search" content="Curso de guitarra en siete niveles, de lo más básico a lo avanzado, armado con las canciones de un autor como repertorio, en español, ruso e italiano. Cada canción tiene capo, acordes con diagramas, progresión, tempo, ritmo sugerido y un botón que toca la progresión. Parecido a un método de guitarra o un cancionero con lecciones.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0b12);--ink:light-dark(#1d0f15,#f6edf0);--mute:light-dark(#6b5560,#bfa9b2);
+--wine:#5e1430;--wine2:light-dark(#f7eaee,#2a121c);--pink:#e0517a;--sky:light-dark(#22688a,#7cc3e3);
+--line:light-dark(#ead9df,#3d2230);--card:light-dark(#fff,#221019)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px)}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:21px}
+a{color:var(--sky)}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.hero{background:#5e1430;color:#fff;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.hero p{font-size:18px;max-width:34em;color:#f5dbe4}
+.hero .facts{display:flex;flex-wrap:wrap;gap:28px;margin:22px 0 28px}
+.facts b{display:block;font:700 40px/1 "Familjen Grotesk",sans-serif;color:#fff}
+.facts span{font-size:14px;color:#f0c6d4}
+.hero svg{width:100%;height:auto;display:block}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+nav.scroll{display:flex;gap:8px;padding:12px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);white-space:nowrap}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:999px;background:var(--wine2);font-weight:500;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pink);color:#fff}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px;margin-top:22px}
+.how p{margin:.4em 0 0;color:var(--mute)}
+.note{font-size:14px;color:var(--mute);margin-top:22px;max-width:62em}
+.lvl:nth-of-type(even){background:var(--wine2)}
+.lhead{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.num{font:700 64px/0.9 "Familjen Grotesk",sans-serif;color:var(--pink)}
+.lhead p{margin:.6em 0 0;max-width:62em}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:12px 28px;margin:22px 0 26px;padding:0;list-style:none}
+.skills li{padding-left:20px;position:relative}
+.skills li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--pink)}
+.songs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.song{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.song h3 a{color:inherit;text-decoration:none}
+.song h3 a:hover{text-decoration:underline}
+.src{font-size:14px;color:var(--mute)}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.meta span{font-size:13px;padding:3px 9px;border-radius:999px;background:var(--wine2);color:var(--ink)}
+.meta .capo{background:var(--pink);color:#fff;font-weight:600}
+.diags{display:flex;flex-wrap:wrap;gap:4px}
+.diags svg{width:64px;height:auto}
+.prog{font:600 17px/1.5 "Familjen Grotesk",sans-serif;letter-spacing:.01em}
+.prog small{display:block;font:400 13px Inter,sans-serif;color:var(--mute)}
+.learn{font-size:15px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--wine);color:#fff;cursor:pointer}
+button.on{background:var(--pink)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+label.done{display:flex;align-items:center;gap:8px;font-size:15px;min-height:44px;cursor:pointer}
+label.done input{width:20px;height:20px;accent-color:#e0517a}
+.drill{background:var(--card);border-left:4px solid var(--sky);padding:12px 16px;margin:0 0 22px;border-radius:0 10px 10px 0;max-width:62em}
+.drill b{color:var(--sky)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.lib svg{width:100%;height:auto}
+.rh{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.rh div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.beats{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin:10px 0 6px;text-align:center}
+.beats i{font-style:normal;font:700 20px/1.6 "Familjen Grotesk",sans-serif;background:var(--wine2);border-radius:6px}
+.beats i.a{background:var(--pink);color:#fff}
+.beats em{font-style:normal;font-size:12px;color:var(--mute)}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;overflow-x:auto}
+.plan{display:grid;gap:8px;margin-top:18px}
+.plan div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center}
+.plan i{display:block;height:26px;border-radius:6px;background:var(--pink);font-style:normal;color:#fff;font-size:13px;padding:3px 10px;white-space:nowrap;overflow:hidden}
+#prog{font-weight:600}
+.langs{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;margin-bottom:18px}
+.langs button{background:transparent;border:1px solid #f0c6d4;color:#fff}
+.langs button[aria-pressed=true]{background:#e0517a;border-color:#e0517a}
+footer{background:#5e1430;color:#f5dbe4}
+footer a{color:#fff}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="in">
+  <div class="langs" role="group" aria-label="Idioma / Язык / Lingua">
+   <button type="button" data-lang="es" id="lang-es">Español</button><button type="button" data-lang="ru" id="lang-ru">Русский</button><button type="button" data-lang="it" id="lang-it">Italiano</button>
+  </div>
+  <div class="hgrid">
+  <div>
+   <h1 data-t="title"></h1>
+   <p data-t="intro"></p>
+   <div class="facts">
+    <div><b>25</b><span data-t="f1"></span></div>
+    <div><b>7</b><span data-t="f2"></span></div>
+    <div><b>14</b><span data-t="f3"></span></div>
+    <div><b id="prog">0 / 25</b><span data-t="f4"></span></div>
+   </div>
+  </div>
+  <svg viewBox="0 0 560 330" role="img" id="hero-svg">
+   <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3a22"/><stop offset="1" stop-color="#4a2013"/></linearGradient>
+    <linearGradient id="hole" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a0812"/><stop offset="1" stop-color="#140308"/></linearGradient>
+   </defs>
+   <ellipse cx="455" cy="250" rx="150" ry="120" fill="#000" opacity=".12" transform="translate(10 12)"/>
+   <ellipse cx="455" cy="250" rx="150" ry="120" fill="#d9a066"/>
+   <ellipse cx="455" cy="250" rx="140" ry="110" fill="#e8b57a"/>
+   <circle cx="430" cy="235" r="46" fill="url(#hole)"/>
+   <circle cx="430" cy="235" r="52" fill="none" stroke="#5e1430" stroke-width="5"/>
+   <rect x="0" y="180" width="430" height="92" rx="6" fill="url(#wood)"/>
+   <g stroke="#d7c7a8" stroke-width="3">
+    <line x1="60" y1="180" x2="60" y2="272"/><line x1="125" y1="180" x2="125" y2="272"/><line x1="186" y1="180" x2="186" y2="272"/><line x1="243" y1="180" x2="243" y2="272"/><line x1="296" y1="180" x2="296" y2="272"/><line x1="345" y1="180" x2="345" y2="272"/><line x1="390" y1="180" x2="390" y2="272"/>
+   </g>
+   <g stroke="#f3eee4" opacity=".85">
+    <line x1="0" y1="190" x2="520" y2="196" stroke-width="1"/><line x1="0" y1="205" x2="520" y2="210" stroke-width="1.3"/><line x1="0" y1="220" x2="520" y2="224" stroke-width="1.6"/><line x1="0" y1="235" x2="520" y2="238" stroke-width="2"/><line x1="0" y1="250" x2="520" y2="252" stroke-width="2.4"/><line x1="0" y1="265" x2="520" y2="266" stroke-width="2.8"/>
+   </g>
+   <rect x="514" y="186" width="14" height="86" rx="3" fill="#3a1608"/>
+   <g font-family="Familjen Grotesk,sans-serif" font-weight="700" text-anchor="middle">
+    <g fill="#e0517a"><circle cx="92" cy="220" r="12"/><circle cx="155" cy="235" r="12"/><circle cx="155" cy="205" r="12"/></g>
+    <g fill="#fff" font-size="15"><text x="30" y="160">0</text><text x="92" y="140">1</text><text x="155" y="120">2</text><text x="214" y="100">3</text><text x="270" y="80">4</text><text x="320" y="60">5</text><text x="367" y="40">6</text></g>
+    <path d="M30 168 92 148 155 128 214 108 270 88 320 68 367 48" fill="none" stroke="#e0517a" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+   </g>
+   <text x="92" y="300" fill="#f0c6d4" font-family="Inter,sans-serif" font-size="13" text-anchor="middle" data-t="svgcap"></text>
+  </svg>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" id="nav"></nav>
+
+<section class="band" id="como">
+ <div class="in">
+  <h2 data-t="howH"></h2>
+  <div class="how">
+   <div><h3 data-t="how1h"></h3><p data-t="how1"></p></div>
+   <div><h3 data-t="how2h"></h3><p data-t="how2"></p></div>
+   <div><h3 data-t="how3h"></h3><p data-t="how3"></p></div>
+  </div>
+  <p class="note" data-t="caveat"></p>
+ </div>
+</section>
+
+<section class="band lvl" id="n0">
+ <div class="in">
+  <div class="lhead"><div class="num">0</div><div><h2 data-t="l0h"></h2><p data-t="l0p"></p></div></div>
+  <ul class="skills" id="l0sk"></ul>
+  <p class="drill"><b data-t="ex"></b> <span data-t="l0dr"></span></p>
+ </div>
+</section>
+
+<div id="levels"></div>
+
+<section class="band" id="acordes">
+ <div class="in">
+  <h2 data-t="libH"></h2>
+  <p class="note" data-t="libN"></p>
+  <div class="lib" id="lib"></div>
+ </div>
+</section>
+
+<section class="band lvl" id="ritmos">
+ <div class="in">
+  <h2 data-t="rhH"></h2>
+  <p class="note" data-t="rhN"></p>
+  <div class="rh" id="rh"></div>
+  <h3 style="margin-top:28px" data-t="penH"></h3>
+  <p class="note" data-t="penN"></p>
+  <pre>e|-----------------------5--8-|
+B|-------------------5--8------|
+G|--------------5--7-----------|
+D|---------5--7----------------|
+A|----5--7---------------------|
+E|-5--8------------------------|</pre>
+ </div>
+</section>
+
+<section class="band" id="plan">
+ <div class="in">
+  <h2 data-t="planH"></h2>
+  <p class="note" data-t="planN"></p>
+  <div class="plan" id="plan-bars"></div>
+  <h3 style="margin-top:28px" data-t="sesH"></h3>
+  <div class="plan" id="session"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="in">
+  <p><span data-t="foot1"></span> <a href="https://luisfader.github.io/luisfadermusica/">luisfader.github.io/luisfadermusica</a>. <span data-t="foot2"></span></p>
+ </div>
+</footer>
+
+<script>
+{
+const P="https://luisfader.github.io/luisfadermusica/";
+// ---------- Textos de la interfaz ----------
+const UI={
+es:{
+ doc:"Guitarra con tus canciones",title:"Guitarra con tus canciones",
+ intro:"Un curso en siete niveles que va de tocar dos acordes a la cejilla y la armonía prestada. El repertorio son 25 canciones tuyas en castellano: tonadas cuyanas, Ondas de amor, Duhi gor, La Corazonada y más.",
+ f1:"canciones tuyas",f2:"niveles",f3:"formas de acorde",f4:"ya las tocas",svgcap:"La menor, tu primer acorde",svgaria:"Mástil de guitarra con la escalera de niveles del curso",
+ nav:["Cómo usarlo","0 · Antes de tocar","1 · Dos acordes","2 · El capo","3 · Tonada","4 · Cuatro acordes","5 · Cejilla","6 · Avanzado","Acordes","Ritmos","Plan"],navaria:"Secciones",
+ howH:"Cada lección es una canción tuya, y el capo hace que todas se toquen con acordes abiertos",
+ how1h:"Escucha, luego toca",how1:"Cada tarjeta enlaza a la canción en tu portal. Escúchala entera, después toca la progresión con el botón «Tocar progresión» como guía, y al final toca encima de la grabación.",
+ how2h:"El capo es tu atajo",how2:"Muchas de tus canciones están en tonos como Si♭ o Do menor. Con el capo en el traste que indica cada tarjeta, tocas formas fáciles y suena en el tono real de la grabación.",
+ how3h:"Marca lo que ya tocas",how3:"Cuando puedas tocar una canción entera sin parar, marca «Ya la toco». Tu avance se guarda en este navegador.",
+ caveat:"Los acordes, tonos y tempos salen de un análisis de audio de tus grabaciones (armonía y pulso), no de partituras. Son la base armónica de cada canción; si al tocar encima algo no encaja, confía en tu oído y ajusta. Los acordes van en formas simples (sin séptimas ni tensiones salvo donde hacen falta).",
+ l0h:"Antes de tocar: afinar, sentarse y llevar el pulso",l0p:"Una semana para que las manos y el oído se acostumbren. Todavía sin acordes.",
+ l0sk:["Afinación estándar, de la cuerda más grave a la más aguda: Mi, La, Re, Sol, Si, Mi (E A D G B E). Usa un afinador de app o de pinza.","Postura: guitarra apoyada en la pierna, mástil un poco hacia arriba, pulgar de la mano izquierda detrás del mástil, no por encima.","Cómo leer los diagramas de este curso: las líneas verticales son las cuerdas (grave a la izquierda), los puntos son dedos, «o» es cuerda al aire y «x» cuerda que no suena.","Mano derecha: rasgueo hacia abajo con el pulgar o una púa fina, desde la muñeca, no desde el codo."],
+ l0dr:"Pon «Corazón de hojalata» (va lento, unos 61 pulsos por minuto) y rasguea las seis cuerdas al aire hacia abajo en cada pulso, durante toda la canción. Después repite contando en voz alta «1, 2, 3, 4». Cuando no pierdas el pulso, pasa al nivel 1.",
+ ex:"Ejercicio.",
+ libH:"Todas las formas de acorde del curso, en el orden en que aparecen",libN:"Las formas con barra gruesa son cejillas: un dedo (el índice) aprieta varias cuerdas en el mismo traste. El número a la izquierda indica el traste donde empieza el diagrama.",
+ rhH:"Seis ritmos de mano derecha que cubren todas tus canciones",rhN:"↓ abajo, ↑ arriba, · no tocar (pero la mano sigue moviéndose), X chasquido (golpe apagado con la palma), B bajo (solo la cuerda grave del acorde). Las casillas rosas llevan acento.",
+ penH:"Escala pentatónica de La menor, para tus primeros solos",penN:"Sirve para improvisar sobre «Las dos reinas», «La cumbia de combate» y «Lo que no pudo ser» (todas en La menor, sin capo). Toca las notas de abajo hacia arriba y de vuelta.",
+ planH:"Un plan de unos seis meses con 20 a 30 minutos al día",planN:"Las semanas son una guía. Pasa de nivel cuando puedas tocar al menos dos canciones del nivel enteras sobre la grabación.",
+ sesH:"Una sesión típica de 25 minutos",lvl:"Nivel",wk:"sem.",
+ ses:["Afinar","Cambios de acorde","Ritmo con metrónomo","Canción del nivel","Canción ya aprendida"],
+ foot1:"Escucha todas las canciones en",foot2:"Este curso usa las grabaciones de ese portal como referencia de tono y tempo.",
+ capo:"Capo",nocapo:"Sin capo",sounds:"Suena en",bpm:"pulsos/min",in3:"En 3",in4:"En 4",progN:"Progresión principal, un acorde por compás",
+ play:"Tocar progresión",stop:"Parar",nosound:"Tu navegador no permite sonido",done:"Ya la toco",chord:"Acorde",
+ maj:"mayor",min:"menor",notes:["Do","Do♯","Re","Mi♭","Mi","Fa","Fa♯","Sol","La♭","La","Si♭","Si"]
+},
+ru:{
+ doc:"Гитара на твоих песнях",title:"Гитара на твоих песнях",
+ intro:"Курс из семи уровней: от двух аккордов до баррэ и заимствованной гармонии. Репертуар — 25 твоих песен на испанском: куйские тонады, «Ondas de amor», «Духи гор», «La Corazonada» и другие.",
+ f1:"твоих песен",f2:"уровней",f3:"аппликатур аккордов",f4:"уже играешь",svgcap:"Ля минор — твой первый аккорд",svgaria:"Гриф гитары с лестницей уровней курса",
+ nav:["Как заниматься","0 · Перед игрой","1 · Два аккорда","2 · Каподастр","3 · Тонада","4 · Четыре аккорда","5 · Баррэ","6 · Продвинутый","Аккорды","Ритмы","План"],navaria:"Разделы",
+ howH:"Каждый урок — это твоя песня, а каподастр позволяет играть их все открытыми аккордами",
+ how1h:"Сначала слушай, потом играй",how1:"Каждая карточка ведёт на песню в твоём портале. Прослушай её целиком, потом сыграй последовательность под кнопку «Сыграть последовательность», а в конце играй вместе с записью.",
+ how2h:"Каподастр — твой короткий путь",how2:"Многие твои песни написаны в тональностях вроде си-бемоль или до минора. С каподастром на указанном ладу ты играешь простые аппликатуры, а звучит в тональности записи.",
+ how3h:"Отмечай, что уже играешь",how3:"Когда сможешь сыграть песню целиком без остановок, отметь «Уже играю». Прогресс сохраняется в этом браузере.",
+ caveat:"Аккорды, тональности и темпы получены анализом звука твоих записей (гармония и пульс), а не по нотам. Это гармоническая основа каждой песни; если при игре под запись что-то не совпадает, доверься слуху и поправь. Аккорды даны в простых формах (без септаккордов и напряжений, кроме случаев, где они нужны).",
+ l0h:"Перед игрой: строй, посадка и пульс",l0p:"Неделя, чтобы руки и слух привыкли. Пока без аккордов.",
+ l0sk:["Стандартный строй, от самой низкой струны к самой высокой: ми, ля, ре, соль, си, ми (E A D G B E). Используй тюнер-приложение или тюнер-прищепку.","Посадка: гитара на ноге, гриф чуть вверх, большой палец левой руки за грифом, а не сверху.","Как читать схемы в этом курсе: вертикальные линии — струны (басовая слева), точки — пальцы, «o» — открытая струна, «x» — струна не звучит.","Правая рука: удар вниз большим пальцем или тонким медиатором, от кисти, а не от локтя."],
+ l0dr:"Включи «Corazón de hojalata» (медленная, около 61 удара в минуту) и бей вниз по шести открытым струнам на каждую долю всю песню. Потом повтори, считая вслух «раз, два, три, четыре». Когда перестанешь сбиваться, переходи на уровень 1.",
+ ex:"Упражнение.",
+ libH:"Все аппликатуры аккордов курса в порядке появления",libN:"Формы с толстой полосой — баррэ: один палец (указательный) прижимает несколько струн на одном ладу. Число слева — лад, с которого начинается схема.",
+ rhH:"Шесть ритмов правой руки для всех твоих песен",rhN:"↓ вниз, ↑ вверх, · пауза (рука продолжает двигаться), X глушение (удар ладонью с приглушением), B бас (только басовая струна аккорда). Розовые клетки — с акцентом.",
+ penH:"Пентатоника ля минор для первых соло",penN:"Подходит для импровизации на «Las dos reinas», «La cumbia de combate» и «Lo que no pudo ser» (все в ля миноре, без каподастра). Играй ноты снизу вверх и обратно.",
+ planH:"План примерно на полгода по 20–30 минут в день",planN:"Недели — ориентир. Переходи на следующий уровень, когда сможешь сыграть целиком хотя бы две песни уровня вместе с записью.",
+ sesH:"Типичное занятие на 25 минут",lvl:"Уровень",wk:"нед.",
+ ses:["Настройка","Смена аккордов","Ритм с метрономом","Песня уровня","Уже выученная песня"],
+ foot1:"Все песни можно послушать на",foot2:"Курс опирается на записи из этого портала как на эталон тональности и темпа.",
+ capo:"Капо",nocapo:"Без капо",sounds:"Тональность:",bpm:"уд./мин",in3:"На 3 доли",in4:"На 4 доли",progN:"Основная последовательность, один аккорд на такт",
+ play:"Сыграть последовательность",stop:"Стоп",nosound:"Браузер не даёт воспроизвести звук",done:"Уже играю",chord:"Аккорд",
+ maj:"мажор",min:"минор",notes:["до","до-диез","ре","ми-бемоль","ми","фа","фа-диез","соль","ля-бемоль","ля","си-бемоль","си"]
+},
+it:{
+ doc:"Chitarra con le tue canzoni",title:"Chitarra con le tue canzoni",
+ intro:"Un corso in sette livelli che va da due accordi al barré e all'armonia presa in prestito. Il repertorio sono 25 tue canzoni in spagnolo: tonadas cuyane, Ondas de amor, Duhi gor, La Corazonada e altre.",
+ f1:"tue canzoni",f2:"livelli",f3:"forme di accordo",f4:"già le suoni",svgcap:"La minore, il tuo primo accordo",svgaria:"Manico di chitarra con la scala dei livelli del corso",
+ nav:["Come usarlo","0 · Prima di suonare","1 · Due accordi","2 · Il capotasto","3 · Tonada","4 · Quattro accordi","5 · Barré","6 · Avanzato","Accordi","Ritmi","Piano"],navaria:"Sezioni",
+ howH:"Ogni lezione è una tua canzone, e il capotasto permette di suonarle tutte con accordi aperti",
+ how1h:"Ascolta, poi suona",how1:"Ogni scheda porta alla canzone nel tuo portale. Ascoltala tutta, poi suona la progressione con il pulsante «Suona la progressione» come guida, e infine suona sopra la registrazione.",
+ how2h:"Il capotasto è la tua scorciatoia",how2:"Molte tue canzoni sono in tonalità come Si♭ o Do minore. Con il capotasto al tasto indicato su ogni scheda suoni forme facili e il suono è nella tonalità della registrazione.",
+ how3h:"Segna quello che già suoni",how3:"Quando riesci a suonare una canzone intera senza fermarti, segna «La so suonare». I progressi restano salvati in questo browser.",
+ caveat:"Accordi, tonalità e tempi vengono da un'analisi audio delle tue registrazioni (armonia e pulsazione), non da spartiti. Sono la base armonica di ogni canzone; se suonandoci sopra qualcosa non torna, fidati dell'orecchio e correggi. Gli accordi sono in forme semplici (senza settime né tensioni, tranne dove servono).",
+ l0h:"Prima di suonare: accordare, sedersi e tenere il tempo",l0p:"Una settimana perché mani e orecchio si abituino. Ancora senza accordi.",
+ l0sk:["Accordatura standard, dalla corda più grave alla più acuta: Mi, La, Re, Sol, Si, Mi (E A D G B E). Usa un accordatore da app o a pinza.","Postura: chitarra appoggiata sulla gamba, manico un po' verso l'alto, pollice della mano sinistra dietro il manico, non sopra.","Come leggere i diagrammi di questo corso: le linee verticali sono le corde (la grave a sinistra), i punti sono le dita, «o» è corda a vuoto e «x» corda che non suona.","Mano destra: pennata verso il basso con il pollice o un plettro sottile, dal polso, non dal gomito."],
+ l0dr:"Metti «Corazón de hojalata» (è lenta, circa 61 battiti al minuto) e suona le sei corde a vuoto verso il basso su ogni battito, per tutta la canzone. Poi ripeti contando ad alta voce «1, 2, 3, 4». Quando non perdi più il tempo, passa al livello 1.",
+ ex:"Esercizio.",
+ libH:"Tutte le forme di accordo del corso, nell'ordine in cui compaiono",libN:"Le forme con la barra spessa sono barré: un dito (l'indice) preme più corde sullo stesso tasto. Il numero a sinistra indica il tasto da cui parte il diagramma.",
+ rhH:"Sei ritmi della mano destra che coprono tutte le tue canzoni",rhN:"↓ giù, ↑ su, · non suonare (ma la mano continua a muoversi), X colpo stoppato (con il palmo), B basso (solo la corda grave dell'accordo). Le caselle rosa sono accentate.",
+ penH:"Scala pentatonica di La minore, per i tuoi primi assoli",penN:"Serve per improvvisare su «Las dos reinas», «La cumbia de combate» e «Lo que no pudo ser» (tutte in La minore, senza capotasto). Suona le note dal basso verso l'alto e ritorno.",
+ planH:"Un piano di circa sei mesi con 20–30 minuti al giorno",planN:"Le settimane sono indicative. Passa di livello quando riesci a suonare almeno due canzoni del livello intere sopra la registrazione.",
+ sesH:"Una sessione tipo di 25 minuti",lvl:"Livello",wk:"sett.",
+ ses:["Accordare","Cambi di accordo","Ritmo col metronomo","Canzone del livello","Canzone già imparata"],
+ foot1:"Ascolta tutte le canzoni su",foot2:"Questo corso usa le registrazioni di quel portale come riferimento di tonalità e tempo.",
+ capo:"Capotasto",nocapo:"Senza capotasto",sounds:"Suona in",bpm:"bpm",in3:"In 3",in4:"In 4",progN:"Progressione principale, un accordo per battuta",
+ play:"Suona la progressione",stop:"Ferma",nosound:"Il browser non permette l'audio",done:"La so suonare",chord:"Accordo",
+ maj:"maggiore",min:"minore",notes:["Do","Do♯","Re","Mi♭","Mi","Fa","Fa♯","Sol","La♭","La","Si♭","Si"]
+}};
+// ---------- Ritmos ----------
+const RH=[
+ {id:"negras",n:4,s:["↓","↓","↓","↓"],c:["1","2","3","4"],a:[0]},
+ {id:"balada",n:8,s:["↓","·","↓","↑","·","↑","↓","↑"],c:["1","&","2","&","3","&","4","&"],a:[0,2]},
+ {id:"tonada",n:6,s:["↓","↓","↑","↓","↓","↑"],c:["1","2","3","4","5","6"],a:[0,3]},
+ {id:"cumbia",n:8,s:["B","·","↑","·","B","·","↑","·"],c:["1","&","2","&","3","&","4","&"],a:[0,4]},
+ {id:"pop",n:8,s:["↓","·","X","↑","·","↑","X","↑"],c:["1","&","2","&","3","&","4","&"],a:[2,6]},
+ {id:"arpegio",n:8,s:["p","i","m","a","m","i","m","i"],c:["1","&","2","&","3","&","4","&"],a:[0]}
+];
+const RHT={
+es:{negras:["Negras","Un golpe hacia abajo por pulso. El ritmo de los niveles 0 a 2."],balada:["Balada","El ritmo más usado del pop. Para las canciones lentas y medias en 4."],tonada:["Tonada en 6/8","Para tus tonadas cuyanas: se cuenta en 6, con acento en 1 y 4. A veces la tonada alterna con 3/4; escucha la grabación."],cumbia:["Cumbia","Bajo en el 1 y el 3, chasquido arriba en los contratiempos. Para «La cumbia de combate»."],pop:["Pop con chasquido","Balada con golpe apagado en 2 y 4. Para las canciones rápidas y con batería."],arpegio:["Arpegio p-i-m-a","Pulgar en el bajo y luego tres dedos hacia arriba. Para las baladas y el nivel 6."]},
+ru:{negras:["Четверти","Один удар вниз на каждую долю. Ритм уровней 0–2."],balada:["Баллада","Самый ходовой ритм в поп-музыке. Для медленных и средних песен на 4."],tonada:["Тонада 6/8","Для твоих куйских тонад: счёт на 6, акцент на 1 и 4. Иногда тонада чередуется с 3/4 — слушай запись."],cumbia:["Кумбия","Бас на 1 и 3, глушёный удар вверх на слабые доли. Для «La cumbia de combate»."],pop:["Поп с глушением","Баллада с глушёным ударом на 2 и 4. Для быстрых песен с барабанами."],arpegio:["Арпеджио p-i-m-a","Большой палец на басу, затем три пальца вверх. Для баллад и уровня 6."]},
+it:{negras:["Semiminime","Una pennata in giù per battito. Il ritmo dei livelli 0–2."],balada:["Ballata","Il ritmo più usato nel pop. Per le canzoni lente e medie in 4."],tonada:["Tonada in 6/8","Per le tue tonadas cuyane: si conta in 6, con accento su 1 e 4. A volte la tonada alterna con il 3/4; ascolta la registrazione."],cumbia:["Cumbia","Basso su 1 e 3, colpo stoppato in su sui controtempi. Per «La cumbia de combate»."],pop:["Pop con stoppato","Ballata con colpo stoppato su 2 e 4. Per le canzoni veloci e con batteria."],arpegio:["Arpeggio p-i-m-a","Pollice sul basso e poi tre dita verso l'alto. Per le ballate e il livello 6."]}
+};
+// ---------- Formas de acorde ----------
+const SH={Am:[-1,0,2,2,1,0],E:[0,2,2,1,0,0],Dm:[-1,-1,0,2,3,1],Em:[0,2,2,0,0,0],A:[-1,0,2,2,2,0],B7:[-1,2,1,2,0,2],C:[-1,3,2,0,1,0],G:[3,2,0,0,0,3],F:[-1,-1,3,2,1,1],D:[-1,-1,0,2,3,2],Bm:[-1,2,4,4,3,2],Bm7b5:[-1,2,3,2,3,-1],Fm:[1,3,3,1,1,1],Fb:[1,3,3,2,1,1]};
+const BAR={Bm:2,Fm:1,Fb:1};
+const LAB={Bm7b5:"Bm7♭5",Fb:"F"};
+// ---------- Canciones (datos que no dependen del idioma) ----------
+// real: tónica (0=Do) y modo; loop: progresión en las formas que tocas
+const W={misterio:{es:"El misterio de los Fader"},duhi:{es:"Duhi gor",ru:"Дикий час: Духи гор",it:"Duhi gor"},volny:{es:"Volny lyubvi",ru:"Волны любви",it:"Volny lyubvi"},predchuvstvie:{es:"Predchuvstvie",ru:"Предчувствие",it:"Predchuvstvie"},ondas:{es:"Ondas de amor"},corazonada:{es:"La Corazonada"}};
+const LV=[
+ [{t:"Las dos reinas",h:"misterio",k:[9,"m"],capo:0,bpm:129,beats:3,ch:["Am","E","Dm"],loop:["Am","E","Am","E","Am","Dm","Am","E"],r:"negras"},
+  {t:"La cumbia de combate",h:"duhi",k:[9,"m"],capo:0,bpm:99,beats:4,ch:["Am","E","Dm"],loop:["Am","E","Am","E","Am","Dm","E","Am"],r:"negras"},
+  {t:"Misterio en tus lágrimas",h:"volny",k:[10,""],capo:1,bpm:92,beats:4,ch:["A","Dm"],loop:["A","Dm","A","Dm"],r:"negras"}],
+ [{t:"Zorito, zorito",h:"misterio",k:[4,""],capo:0,bpm:117,beats:4,ch:["E","A","B7"],loop:["E","A","E","B7","E","B7","E","A"],r:"negras"},
+  {t:"Furia en Los Andes",h:"duhi",k:[10,"m"],capo:1,bpm:108,beats:4,ch:["Am","Em","Dm","E"],loop:["Am","Em","Am","Dm","Am","Dm","Am","E"],r:"pop"}],
+ [{t:"La sangre tiene un río",h:"misterio",k:[0,""],capo:0,bpm:129,beats:3,ch:["C","G","F"],loop:["C","G","C","G","F","C","G","C"],r:"tonada"},
+  {t:"Ay, Mendoza",h:"misterio",k:[10,""],capo:3,bpm:143,beats:3,ch:["G","C","D","Am"],loop:["G","D","G","D","C","G","D","G"],r:"tonada"},
+  {t:"La reina",h:"duhi",k:[4,"m"],capo:0,bpm:117,beats:4,ch:["Em","C","D","Am"],loop:["Em","C","D","Em","Em","C","D","Em"],r:"balada"}],
+ [{t:"Lo que no pudo ser",h:"ondas",k:[9,"m"],capo:0,bpm:86,beats:4,ch:["Am","G","C","F","Dm","E"],loop:["G","C","F","Dm","E","Am","E","Am"],r:"balada"},
+  {t:"Ausente y presente",h:"predchuvstvie",k:[0,"m"],capo:3,bpm:99,beats:4,ch:["Am","F","Dm","E"],loop:["Am","F","Dm","E"],r:"balada"},
+  {t:"En medio de la tormenta",h:"ondas",k:[0,"m"],capo:3,bpm:108,beats:4,ch:["Am","G","F","Dm","E"],loop:["Am","G","F","Dm","E","Am","G","F"],r:"pop"},
+  {t:"Tu regreso",h:"predchuvstvie",k:[11,"m"],capo:2,bpm:143,beats:4,ch:["Am","Dm","E","F"],loop:["Am","Dm","E","Am","Dm","E","Am","F"],r:"pop"},
+  {t:"Amor por las acequias",h:"ondas",k:[7,"m"],capo:3,bpm:117,beats:4,ch:["Em","B7","Am","D","G","C"],loop:["Em","B7","Em","B7","D","G","Am","Em"],r:"balada"}],
+ [{t:"Acequias",h:"duhi",k:[6,""],capo:4,bpm:117,beats:4,ch:["A","Bm","G","D"],loop:["A","Bm","G","D"],r:"pop"},
+  {t:"Corazón de hojalata",h:"misterio",k:[5,""],capo:3,bpm:61,beats:3,ch:["D","G","Bm","E","Am"],loop:["D","G","D","G","D","Bm","E","Am"],r:"arpegio"},
+  {t:"Noche profunda",h:"volny",k:[0,"m"],capo:3,bpm:92,beats:4,ch:["Am","Dm","G","C","Fb","E"],loop:["Am","Dm","G","C","Fb","E","Am","Am"],r:"balada"},
+  {t:"Caricias",h:"ondas",k:[11,"m"],capo:2,bpm:117,beats:4,ch:["Am","Dm","Bm","E"],loop:["Am","Dm","Bm","E"],r:"balada"},
+  {t:"Pasiones turquesas",h:"corazonada",k:[7,"m"],capo:3,bpm:99,beats:4,ch:["Em","C","Am","B7","D","G"],loop:["Em","C","Am","B7","Am","D","G","Em"],r:"pop"},
+  {t:"Los que sí sueñan",h:"corazonada",k:[8,"m"],capo:4,bpm:129,beats:4,ch:["Em","Bm","B7","G","C"],loop:["Em","Bm","Em","Bm","B7","Em","G","Em"],r:"pop"}],
+ [{t:"Duelo de amor",h:"duhi",k:[10,""],capo:1,bpm:99,beats:4,ch:["A","D","Dm","Am"],loop:["A","D","Am","A","D","A","D","Dm"],r:"arpegio"},
+  {t:"Olvidar",h:"ondas",k:[8,"m"],capo:4,bpm:99,beats:4,ch:["Em","B7","C","D"],loop:["C","B7","Em","D","C","B7","Em","D"],r:"balada"},
+  {t:"Снова осень",h:"ondas",k:[5,"m"],capo:1,bpm:89,beats:4,ch:["Em","D","C","Bm"],loop:["Bm","C","D","Em","Em","C","D","Bm"],r:"arpegio"},
+  {t:"Te conozco de antes",h:"ondas",k:[7,"m"],capo:3,bpm:129,beats:4,ch:["Em","Am","E","F","G","A"],loop:["Em","Am","F","E","Em","Am","F","E"],r:"pop"},
+  {t:"Abrazos de cristal",h:"volny",k:[1,"m"],capo:4,bpm:89,beats:4,ch:["Am","Dm","Bm7b5","E"],loop:["Bm7b5","E","Am","Dm"],r:"arpegio"},
+  {t:"Lluvia secreta",h:"ondas",k:[0,""],capo:0,bpm:92,beats:4,ch:["Dm","C","G","F","Fm","D"],loop:["Dm","F","C","G","F","Fm","C","C"],r:"balada"}]
+];
+// ---------- Textos de cada nivel: h, p, habilidades, ejercicio, una nota por canción ----------
+const LT={
+es:[
+ {h:"Dos acordes: La menor y Mi mayor",p:"Tus primeras dos formas, sin capo y en el tono real. Con Am y E, más Dm al final del nivel, ya tocas tres canciones tuyas enteras.",sk:["Formar Am y E con los dedos 1, 2 y 3 y cambiar entre ellos sin mirar","Agregar Dm, que comparte el dedo 1 en la segunda cuerda con Am","Cambiar de acorde justo en el 1 del compás, sin cortar el pulso"],dr:"Cambio de un minuto: alterna Am y E con un golpe cada uno durante 60 segundos y cuenta cuántos cambios limpios haces. Anótalo cada día; cuando pases de 40, ya estás listo para las canciones.",
+  l:["Toca un golpe por pulso contando «1, 2, 3». Es una tonada: el cambio cae siempre en el 1.","Mismos acordes que «Las dos reinas», pero en 4. Cuando te salga en negras, prueba el ritmo de cumbia.","Solo dos acordes, A y Dm, y tu primer contacto con el capo. Ese paso de mayor a Re menor es un acorde prestado: lo verás a fondo en el nivel 6."]},
+ {h:"El capo y tres acordes por canción",p:"Pones el capo, aprendes Em, A y B7, y tocas canciones en Si♭ menor o Mi mayor con las mismas formas abiertas.",sk:["Colocar el capo justo detrás del traste, recto y sin desafinar","Em y A, dos formas que se aprenden en un día","B7, el primer acorde con cuatro dedos","Escuchar cuándo cambia el acorde en la grabación"],dr:"Pon «Zorito, zorito» y, sin guitarra, levanta la mano cada vez que creas que cambia el acorde. Luego tócala y compara.",
+  l:["Los tres acordes clásicos de Mi mayor: I, IV y V7. La base de miles de canciones folclóricas.","Cuatro acordes en La menor con capo en 1. Es rápida: empieza al 70 % del tempo y súbelo poco a poco."]},
+ {h:"Acordes mayores y el ritmo de la tonada",p:"C, G, D y una F simplificada abren el mundo de las tonalidades mayores. Tus tonadas cuyanas enseñan el 6/8.",sk:["C y G, y el cambio entre ellos","D, y una F de cuatro cuerdas sin cejilla","El ritmo de tonada en 6/8 con acento en 1 y 4","El patrón balada de 8 golpes"],dr:"Toca C, G y F en bucle con el ritmo de tonada a 60 pulsos. Cuando el cambio salga limpio, sube a la velocidad real de «La sangre tiene un río».",
+  l:["Tonada en Do mayor, sin capo. I, V y IV: la armonía de la novela entera en tres acordes.","Con capo en 3 suena en Si♭ como la grabación. Aparece Am como color en la segunda parte (G, D, Am, D).","Em, C, D: la progresión épica por excelencia. Ideal para practicar el ritmo balada."]},
+ {h:"Progresiones de cuatro acordes y la cadencia andaluza",p:"Tus canciones de Ondas de amor y Predchuvstvie se mueven en ciclos de cuatro acordes en tono menor. Aquí aparece la cadencia andaluza (Am, G, F, E), muy tuya.",sk:["F de cuatro cuerdas en cambios rápidos (F a E, F a Dm)","La cadencia andaluza: bajar de Am a G, F y E","Usar el capo en 2 y en 3 para llegar al tono real","Distinguir verso y estribillo por la progresión"],dr:"Toca Am, G, F, E con un golpe cada uno, lento, y canta la nota grave de cada acorde: La, Sol, Fa, Mi. Así oyes la línea que baja.",
+  l:["Seis acordes sin capo. El final F, Dm, E, Am se repite diez veces en la canción: es el corazón del tema.","La progresión menor más clásica (i, VI, iv, V). Con capo en 3 suena en Do menor.","La cadencia andaluza con un desvío por Dm antes de llegar a E. Mucho drama con formas fáciles.","Rápida: i, iv, V con F como respiro. Toca primero un golpe por compás y después rellena.","Em con su dominante B7, y un paseo por el relativo mayor (D, G). Seis acordes: tu canción más completa del nivel."]},
+ {h:"Cejilla: Si menor, Fa completo y el círculo de quintas",p:"La cejilla es el muro de casi todos los guitarristas. Tus canciones te dan un motivo para pasarlo: Bm aparece en cuatro de ellas.",sk:["Bm con cejilla en el traste 2 (empieza con solo las 5 cuerdas agudas)","F completo con cejilla en el traste 1","El círculo de quintas: Am, Dm, G, C, F, E","Arpegio p-i-m-a para las baladas"],dr:"Cejilla en un minuto: pon el índice en el traste 2 sobre las cinco cuerdas, toca cada cuerda por separado y corrige la que no suena. Diez veces por día, dos semanas.",
+  l:["La progresión pop de cuatro acordes (V, vi, IV, I) con tu primera Bm. Toda la canción es este bucle: perfecta para practicar la cejilla.","Lenta, ideal para el arpegio. La segunda parte (Bm, E, Am) es una cadena de dominantes que va lejos del tono y vuelve.","El círculo de quintas completo, como en los clásicos del bolero. F completo con cejilla.","Am, Dm, Bm, E: Bm es el acorde «inesperado» que le da su color. Después aparecen Em, G y C en el puente.","Dos progresiones que se alternan: una menor dramática (Em, C, Am, B7) y una que sube al mayor (Am, D, G).","Alterna Bm (menor) y B7 (mayor) sobre Em: el mismo grado con dos caras. Escucha la diferencia."]},
+ {h:"Avanzado: acordes prestados, cromatismo y tocar sin capo",p:"Aquí está lo que hace única tu música: acordes que vienen de otra tonalidad, giros cromáticos y el ii, V, i del jazz. Al final, el reto es tocar en el tono real con cejillas, sin capo.",sk:["Mezcla modal: un acorde mayor que se vuelve menor (D a Dm, A a Am)","El acorde semidisminuido Bm7♭5 y el ii, V, i menor","Fm como iv prestado en Do mayor","Improvisar con la pentatónica de La menor","Tocar «Ausente y presente» sin capo: Cm, A♭, Fm, G, todos con cejilla"],dr:"Reto final: toca «Ausente y presente» sin capo en el tono real con cejillas en los trastes 3 (Cm), 4 (A♭), 1 (Fm) y 3 (G). Si lo logras sobre la grabación, terminaste el curso.",
+  l:["El mismo acorde en mayor y en menor (D y Dm, A y Am). Es mezcla modal: luz y sombra con un solo dedo de diferencia.","C a B7 es un paso de semitono en el bajo que da la tensión de toda la canción.","Termina frases en Bm (v menor) en lugar de B7: un final más suave y nostálgico.","F a E es el giro frigio, el sonido flamenco. Además, Am y A aparecen juntos: otro préstamo.","El ii, V, i menor del jazz y del bolero: Bm7♭5, E, Am. Tócalo con arpegio para que se oigan las tensiones.","Fm en Do mayor es el iv prestado del modo menor: el momento más emotivo. D aparece como dominante de G."]}
+],
+ru:[
+ {h:"Два аккорда: ля минор и ми мажор",p:"Твои первые две аппликатуры, без каподастра и в тональности записи. С Am и E, плюс Dm в конце уровня, ты уже играешь целиком три свои песни.",sk:["Ставить Am и E пальцами 1, 2 и 3 и переставлять их, не глядя","Добавить Dm: первый палец на второй струне общий с Am","Менять аккорд ровно на «раз» такта, не теряя пульс"],dr:"Минута смены: чередуй Am и E по одному удару в течение 60 секунд и считай чистые смены. Записывай каждый день; когда перевалишь за 40 — ты готов к песням.",
+  l:["Один удар на долю со счётом «раз, два, три». Это тонада: смена всегда на «раз».","Те же аккорды, что в «Las dos reinas», но на 4. Когда получится четвертями, попробуй ритм кумбии.","Всего два аккорда, A и Dm, и первое знакомство с каподастром. Переход из мажора в ре минор — заимствованный аккорд, подробно разберём на уровне 6."]},
+ {h:"Каподастр и три аккорда на песню",p:"Ставишь каподастр, учишь Em, A и B7 и играешь песни в си-бемоль миноре или ми мажоре теми же открытыми формами.",sk:["Ставить каподастр прямо за ладовой пластиной, ровно и не расстраивая","Em и A — две формы, которые учатся за день","B7 — первый аккорд на четыре пальца","Слышать в записи, где меняется аккорд"],dr:"Включи «Zorito, zorito» и без гитары поднимай руку каждый раз, когда кажется, что сменился аккорд. Потом сыграй и сравни.",
+  l:["Три классических аккорда ми мажора: I, IV и V7. Основа тысяч народных песен.","Четыре аккорда в ля миноре с каподастром на 1 ладу. Песня быстрая: начни с 70 % темпа и понемногу ускоряйся."]},
+ {h:"Мажорные аккорды и ритм тонады",p:"C, G, D и упрощённый F открывают мир мажорных тональностей. Твои куйские тонады учат размеру 6/8.",sk:["C и G и переход между ними","D и F на четырёх струнах без баррэ","Ритм тонады 6/8 с акцентом на 1 и 4","Рисунок баллады из 8 ударов"],dr:"Играй C, G и F по кругу ритмом тонады на 60 ударов в минуту. Когда смена станет чистой, подними темп до записи «La sangre tiene un río».",
+  l:["Тонада в до мажоре без каподастра. I, V и IV: гармония всего романа в трёх аккордах.","С каподастром на 3 ладу звучит в си-бемоль, как запись. Во второй части появляется Am как краска (G, D, Am, D).","Em, C, D — эпическая последовательность par excellence. Идеальна для ритма баллады."]},
+ {h:"Последовательности из четырёх аккордов и андалузская каденция",p:"Твои песни из «Ondas de amor» и «Предчувствия» движутся по кругу из четырёх аккордов в миноре. Здесь появляется андалузская каденция (Am, G, F, E), очень твоя.",sk:["F на четырёх струнах в быстрых сменах (F–E, F–Dm)","Андалузская каденция: спуск Am, G, F, E","Каподастр на 2 и 3 ладу, чтобы попасть в тональность записи","Различать куплет и припев по последовательности"],dr:"Медленно сыграй Am, G, F, E по одному удару и пропой басовую ноту каждого аккорда: ля, соль, фа, ми. Так ты услышишь нисходящую линию.",
+  l:["Шесть аккордов без каподастра. Концовка F, Dm, E, Am повторяется в песне десять раз — это её сердце.","Самая классическая минорная последовательность (i, VI, iv, V). С каподастром на 3 ладу звучит в до миноре.","Андалузская каденция с заходом в Dm перед E. Много драмы на простых формах.","Быстрая: i, iv, V и F как передышка. Сначала один удар на такт, потом заполняй.","Em со своей доминантой B7 и прогулка в параллельный мажор (D, G). Шесть аккордов — самая полная песня уровня."]},
+ {h:"Баррэ: си минор, полный фа и квинтовый круг",p:"Баррэ — стена почти для каждого гитариста. Твои песни дают повод её преодолеть: Bm есть в четырёх из них.",sk:["Bm с баррэ на 2 ладу (начни только с 5 верхних струн)","Полный F с баррэ на 1 ладу","Квинтовый круг: Am, Dm, G, C, F, E","Арпеджио p-i-m-a для баллад"],dr:"Баррэ за минуту: положи указательный палец на 2 лад на пять струн, сыграй каждую струну отдельно и поправь ту, что не звучит. Десять раз в день, две недели.",
+  l:["Поп-последовательность из четырёх аккордов (V, vi, IV, I) с твоим первым Bm. Вся песня — этот круг: идеально для тренировки баррэ.","Медленная, идеальна для арпеджио. Вторая часть (Bm, E, Am) — цепочка доминант, уходящая далеко от тоники и возвращающаяся.","Полный квинтовый круг, как в классике болеро. Полный F с баррэ.","Am, Dm, Bm, E: Bm — «неожиданный» аккорд, дающий песне её цвет. Потом в бридже появляются Em, G и C.","Две чередующиеся последовательности: драматичная минорная (Em, C, Am, B7) и уходящая в мажор (Am, D, G).","Чередование Bm (минор) и B7 (мажор) на фоне Em: одна ступень с двумя лицами. Послушай разницу."]},
+ {h:"Продвинутый: заимствованные аккорды, хроматизм и игра без каподастра",p:"Здесь то, что делает твою музыку особенной: аккорды из другой тональности, хроматические ходы и джазовый ii, V, i. В конце — задача сыграть в тональности записи с баррэ, без каподастра.",sk:["Модальное смешение: мажорный аккорд становится минорным (D–Dm, A–Am)","Полууменьшённый Bm7♭5 и минорный ii, V, i","Fm как заимствованная iv в до мажоре","Импровизация на пентатонике ля минор","«Ausente y presente» без каподастра: Cm, A♭, Fm, G — всё баррэ"],dr:"Финальное испытание: сыграй «Ausente y presente» без каподастра в тональности записи с баррэ на 3 (Cm), 4 (A♭), 1 (Fm) и 3 (G) ладах. Получится вместе с записью — курс пройден.",
+  l:["Один и тот же аккорд в мажоре и миноре (D и Dm, A и Am). Это модальное смешение: свет и тень с разницей в один палец.","C–B7 — шаг на полутон в басе, который держит напряжение всей песни.","Фразы заканчиваются на Bm (минорная v) вместо B7: мягче и ностальгичнее.","F–E — фригийский оборот, звучание фламенко. Плюс Am и A рядом — ещё одно заимствование.","Минорный ii, V, i из джаза и болеро: Bm7♭5, E, Am. Играй арпеджио, чтобы были слышны напряжения.","Fm в до мажоре — iv, заимствованная из минора: самый трогательный момент. D звучит как доминанта к G."]}
+],
+it:[
+ {h:"Due accordi: La minore e Mi maggiore",p:"Le tue prime due forme, senza capotasto e nella tonalità reale. Con Am ed E, più Dm alla fine del livello, suoni già tre tue canzoni intere.",sk:["Formare Am ed E con le dita 1, 2 e 3 e passare dall'uno all'altro senza guardare","Aggiungere Dm, che condivide con Am il dito 1 sulla seconda corda","Cambiare accordo esattamente sull'1 della battuta, senza perdere il tempo"],dr:"Cambio in un minuto: alterna Am ed E con una pennata ciascuno per 60 secondi e conta i cambi puliti. Annotalo ogni giorno; quando superi 40, sei pronto per le canzoni.",
+  l:["Una pennata per battito contando «1, 2, 3». È una tonada: il cambio cade sempre sull'1.","Stessi accordi di «Las dos reinas», ma in 4. Quando ti viene in semiminime, prova il ritmo di cumbia.","Solo due accordi, A e Dm, e il primo contatto con il capotasto. Quel passaggio dal maggiore a Re minore è un accordo preso in prestito: lo vedrai a fondo nel livello 6."]},
+ {h:"Il capotasto e tre accordi per canzone",p:"Metti il capotasto, impari Em, A e B7 e suoni canzoni in Si♭ minore o Mi maggiore con le stesse forme aperte.",sk:["Mettere il capotasto subito dietro il tasto, dritto e senza scordare","Em e A, due forme che si imparano in un giorno","B7, il primo accordo a quattro dita","Sentire nella registrazione quando cambia l'accordo"],dr:"Metti «Zorito, zorito» e, senza chitarra, alza la mano ogni volta che pensi che cambi l'accordo. Poi suonala e confronta.",
+  l:["I tre accordi classici di Mi maggiore: I, IV e V7. La base di migliaia di canzoni popolari.","Quattro accordi in La minore con capotasto al 1. È veloce: parti al 70 % del tempo e alzalo poco a poco."]},
+ {h:"Accordi maggiori e il ritmo della tonada",p:"C, G, D e una F semplificata aprono il mondo delle tonalità maggiori. Le tue tonadas cuyane insegnano il 6/8.",sk:["C e G, e il cambio tra loro","D, e una F su quattro corde senza barré","Il ritmo di tonada in 6/8 con accento su 1 e 4","Lo schema ballata da 8 colpi"],dr:"Suona C, G e F in loop con il ritmo di tonada a 60 bpm. Quando il cambio è pulito, sali alla velocità reale di «La sangre tiene un río».",
+  l:["Tonada in Do maggiore, senza capotasto. I, V e IV: l'armonia dell'intero romanzo in tre accordi.","Con il capotasto al 3 suona in Si♭ come la registrazione. Nella seconda parte compare Am come colore (G, D, Am, D).","Em, C, D: la progressione epica per eccellenza. Ideale per esercitare il ritmo ballata."]},
+ {h:"Progressioni di quattro accordi e la cadenza andalusa",p:"Le tue canzoni di Ondas de amor e Predchuvstvie si muovono in cicli di quattro accordi in minore. Qui compare la cadenza andalusa (Am, G, F, E), molto tua.",sk:["F su quattro corde nei cambi veloci (F–E, F–Dm)","La cadenza andalusa: scendere da Am a G, F ed E","Usare il capotasto al 2 e al 3 per arrivare alla tonalità reale","Distinguere strofa e ritornello dalla progressione"],dr:"Suona Am, G, F, E con una pennata ciascuno, lentamente, e canta la nota grave di ogni accordo: La, Sol, Fa, Mi. Così senti la linea che scende.",
+  l:["Sei accordi senza capotasto. Il finale F, Dm, E, Am si ripete dieci volte nella canzone: è il cuore del brano.","La progressione minore più classica (i, VI, iv, V). Con il capotasto al 3 suona in Do minore.","La cadenza andalusa con una deviazione su Dm prima di arrivare a E. Tanto dramma con forme facili.","Veloce: i, iv, V con F come respiro. Prima una pennata per battuta, poi riempi.","Em con la sua dominante B7 e una passeggiata nel relativo maggiore (D, G). Sei accordi: la tua canzone più completa del livello."]},
+ {h:"Barré: Si minore, Fa completo e il circolo delle quinte",p:"Il barré è il muro di quasi tutti i chitarristi. Le tue canzoni ti danno un motivo per superarlo: Bm compare in quattro di esse.",sk:["Bm con barré al 2° tasto (inizia solo con le 5 corde acute)","F completo con barré al 1° tasto","Il circolo delle quinte: Am, Dm, G, C, F, E","Arpeggio p-i-m-a per le ballate"],dr:"Barré in un minuto: metti l'indice al 2° tasto sulle cinque corde, suona ogni corda separatamente e correggi quella che non suona. Dieci volte al giorno, per due settimane.",
+  l:["La progressione pop di quattro accordi (V, vi, IV, I) con il tuo primo Bm. Tutta la canzone è questo loop: perfetta per esercitare il barré.","Lenta, ideale per l'arpeggio. La seconda parte (Bm, E, Am) è una catena di dominanti che si allontana dalla tonalità e ritorna.","Il circolo delle quinte completo, come nei classici del bolero. F completo con barré.","Am, Dm, Bm, E: Bm è l'accordo «inatteso» che le dà il suo colore. Poi nel ponte compaiono Em, G e C.","Due progressioni che si alternano: una minore drammatica (Em, C, Am, B7) e una che sale al maggiore (Am, D, G).","Alterna Bm (minore) e B7 (maggiore) su Em: lo stesso grado con due volti. Ascolta la differenza."]},
+ {h:"Avanzato: accordi in prestito, cromatismo e suonare senza capotasto",p:"Qui c'è ciò che rende unica la tua musica: accordi presi da un'altra tonalità, giri cromatici e il ii, V, i del jazz. Alla fine, la sfida è suonare nella tonalità reale con i barré, senza capotasto.",sk:["Interscambio modale: un accordo maggiore che diventa minore (D–Dm, A–Am)","L'accordo semidiminuito Bm7♭5 e il ii, V, i minore","Fm come iv in prestito in Do maggiore","Improvvisare con la pentatonica di La minore","Suonare «Ausente y presente» senza capotasto: Cm, A♭, Fm, G, tutti con barré"],dr:"Sfida finale: suona «Ausente y presente» senza capotasto nella tonalità reale con barré al 3° (Cm), 4° (A♭), 1° (Fm) e 3° tasto (G). Se ci riesci sopra la registrazione, hai finito il corso.",
+  l:["Lo stesso accordo in maggiore e in minore (D e Dm, A e Am). È interscambio modale: luce e ombra con un solo dito di differenza.","C–B7 è un passo di semitono nel basso che regge la tensione di tutta la canzone.","Chiude le frasi su Bm (v minore) invece che su B7: un finale più morbido e nostalgico.","F–E è il giro frigio, il suono flamenco. Inoltre Am e A compaiono insieme: un altro prestito.","Il ii, V, i minore del jazz e del bolero: Bm7♭5, E, Am. Suonalo in arpeggio perché si sentano le tensioni.","Fm in Do maggiore è il iv preso in prestito dal minore: il momento più emozionante. D compare come dominante di G."]}
+]};
+const PL=[[0,1,0],[1,3,1],[2,3,4],[3,4,7],[4,4,11],[5,6,15],[6,5,21]];
+const SEM=[2,5,5,10,3];
+const SONGS=LV.flat();SONGS.forEach((s,i)=>s.i=i);
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="es";
+function keyName(k,U){let n=U.notes[k[0]];return n+" "+(k[1]==="m"?U.min:U.maj)}
+function diag(n,U){
+ const f=SH[n],w=72,h=96,x0=12,dx=10,y0=24,dy=15,lb=LAB[n]||n;
+ const used=f.filter(v=>v>0),mx=Math.max(...used,1),mn=Math.min(...used,99),st=mx>4?mn:1;
+ let s=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${U.chord} ${lb}"><text x="${w/2}" y="13" text-anchor="middle" font-family="Familjen Grotesk,sans-serif" font-weight="700" font-size="13" fill="currentColor">${lb}</text>`;
+ if(st>1)s+=`<text x="2" y="${y0+dy/2+4}" font-size="9" fill="currentColor">${st}</text>`;
+ s+=`<g stroke="currentColor" opacity=".55">`;
+ for(let i=0;i<6;i++)s+=`<line x1="${x0+i*dx}" y1="${y0}" x2="${x0+i*dx}" y2="${y0+4*dy}"/>`;
+ for(let j=0;j<5;j++)s+=`<line x1="${x0}" y1="${y0+j*dy}" x2="${x0+5*dx}" y2="${y0+j*dy}" ${j==0&&st==1?'stroke-width="3" opacity="1"':''}/>`;
+ s+=`</g>`;
+ if(BAR[n]){const r=BAR[n]-st,ss=f.map((v,i)=>v===BAR[n]?i:-1).filter(i=>i>=0);s+=`<rect x="${x0+ss[0]*dx-4}" y="${y0+r*dy+dy/2-4}" width="${(ss[ss.length-1]-ss[0])*dx+8}" height="8" rx="4" fill="#e0517a"/>`}
+ f.forEach((v,i)=>{const x=x0+i*dx;
+  if(v<0)s+=`<text x="${x}" y="${y0-4}" text-anchor="middle" font-size="9" fill="currentColor">x</text>`;
+  else if(v==0)s+=`<circle cx="${x}" cy="${y0-7}" r="3" fill="none" stroke="currentColor"/>`;
+  else if(v!==BAR[n])s+=`<circle cx="${x}" cy="${y0+(v-st)*dy+dy/2}" r="4.5" fill="#e0517a"/>`;});
+ return s+`</svg>`;
+}
+let done={};try{done=JSON.parse(localStorage.getItem("gtr-done")||"{}")}catch(e){}
+const $=id=>document.getElementById(id);
+const upd=()=>{$("prog").textContent=Object.values(done).filter(Boolean).length+" / "+SONGS.length};
+function render(){
+ const U=UI[lang],T=LT[lang],R=RHT[lang];
+ document.documentElement.lang=lang;document.title=U.doc;
+ document.querySelectorAll("[data-t]").forEach(e=>{e.textContent=U[e.dataset.t]});
+ $("hero-svg").setAttribute("aria-label",U.svgaria);
+ const ids=["como","n0","n1","n2","n3","n4","n5","n6","acordes","ritmos","plan"];
+ $("nav").setAttribute("aria-label",U.navaria);
+ $("nav").innerHTML=U.nav.map((t,i)=>`<a href="#${ids[i]}">${esc(t)}</a>`).join("");
+ $("l0sk").innerHTML=U.l0sk.map(x=>`<li>${esc(x)}</li>`).join("");
+ $("levels").innerHTML=LV.map((ss,li)=>{const v=T[li];return `<section class="band lvl" id="n${li+1}"><div class="in">
+ <div class="lhead"><div class="num">${li+1}</div><div><h2>${esc(v.h)}</h2><p>${esc(v.p)}</p></div></div>
+ <ul class="skills">${v.sk.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>
+ <p class="drill"><b>${esc(U.ex)}</b> ${esc(v.dr)}</p>
+ <div class="songs">${ss.map((s,j)=>{const w=W[s.h][lang]||W[s.h].es;return `<article class="song">
+  <h3><a href="${P}#${s.h}">${esc(s.t)}</a></h3>
+  <div class="src">${esc(w)}</div>
+  <div class="meta"><span class="capo">${s.capo?esc(U.capo)+" "+s.capo:esc(U.nocapo)}</span><span>${esc(U.sounds)} ${esc(keyName(s.k,U))}</span><span>${s.bpm} ${esc(U.bpm)}</span><span>${s.beats==3?esc(U.in3):esc(U.in4)}</span><span>${esc(R[s.r][0])}</span></div>
+  <div class="diags">${s.ch.map(c=>diag(c,U)).join("")}</div>
+  <div class="prog">${s.loop.map(c=>LAB[c]||c).join("  ·  ")}<small>${esc(U.progN)}</small></div>
+  <p class="learn">${esc(v.l[j])}</p>
+  <div class="row"><button type="button" data-i="${s.i}" id="play-${s.i}" class="${cur&&cur.i===s.i?"on":""}">${cur&&cur.i===s.i?esc(U.stop):esc(U.play)}</button>
+  <label class="done"><input type="checkbox" id="done-${s.i}" data-d="${s.i}" ${done[s.i]?"checked":""}> ${esc(U.done)}</label></div>
+ </article>`}).join("")}</div></div></section>`}).join("");
+ const seen=[];SONGS.forEach(s=>s.ch.forEach(c=>{if(!seen.includes(c))seen.push(c)}));
+ $("lib").innerHTML=seen.map(c=>diag(c,U)).join("");
+ $("rh").innerHTML=RH.map(r=>`<div><h3>${esc(R[r.id][0])}</h3><div class="beats" style="--n:${r.n}">${r.s.map((x,i)=>`<i class="${r.a.includes(i)?"a":""}">${x}</i>`).join("")}${r.c.map(x=>`<em>${x}</em>`).join("")}</div><p class="learn">${esc(R[r.id][1])}</p></div>`).join("");
+ $("plan-bars").innerHTML=PL.map(([n,w,s])=>`<div><span>${esc(U.lvl)} ${n}</span><i style="margin-left:${s/26*100}%;width:${w/26*100}%">${w} ${esc(U.wk)}</i></div>`).join("");
+ let acc=0;$("session").innerHTML=SEM.map((m,i)=>{const h=`<div><span>${esc(U.ses[i])}</span><i style="margin-left:${acc/25*100}%;width:${m/25*100}%">${m} min</i></div>`;acc+=m;return h}).join("");
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+ bind();upd();
+}
+// ---------- Sonido ----------
+const OPEN=[40,45,50,55,59,64];let ac=null,timer=null,cur=null;const cache={};
+function pluck(ctx,midi,dur){const sr=ctx.sampleRate,f=440*2**((midi-69)/12),N=Math.round(sr/f),len=Math.floor(sr*dur),b=ctx.createBuffer(1,len,sr),d=b.getChannelData(0),buf=new Float32Array(N);for(let i=0;i<N;i++)buf[i]=Math.random()*2-1;let p=0;for(let i=0;i<len;i++){const n=(p+1)%N;const v=0.497*(buf[p]+buf[n]);d[i]=buf[p];buf[p]=v;p=n}return b}
+function chordBuf(ctx,name,capo){const key=name+capo;if(cache[key])return cache[key];cache[key]=SH[name].map((v,i)=>v<0?null:pluck(ctx,OPEN[i]+v+capo,2.2));return cache[key]}
+function strum(ctx,name,capo,t,down,vol){const bs=chordBuf(ctx,name,capo),idx=[0,1,2,3,4,5];if(!down)idx.reverse();let j=0;idx.forEach(i=>{if(!bs[i])return;const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=bs[i];g.gain.value=vol*0.16;s.connect(g).connect(ctx.destination);s.start(t+j*0.012);j++})}
+function stop(){clearInterval(timer);timer=null;if(cur){const b=$("play-"+cur.i);if(b){b.classList.remove("on");b.textContent=UI[lang].play}}cur=null}
+function play(s){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();ac.resume();const beat=60/s.bpm,total=s.loop.length*s.beats;let step=0,next=ac.currentTime+0.1;
+ cur=s;const b=$("play-"+s.i);b.classList.add("on");b.textContent=UI[lang].stop;
+ timer=setInterval(()=>{while(next<ac.currentTime+0.25){const c=s.loop[Math.floor(step/s.beats)%s.loop.length],pos=step%s.beats;strum(ac,c,s.capo,next,true,pos==0?1:0.6);if(s.bpm<110)strum(ac,c,s.capo,next+beat/2,false,0.35);next+=beat;step=(step+1)%total}},60)}
+function bind(){
+ document.querySelectorAll("button[data-i]").forEach(b=>b.addEventListener("click",()=>{const s=SONGS[+b.dataset.i],same=cur&&cur.i===s.i;stop();if(!same){try{play(s)}catch(e){b.textContent=UI[lang].nosound}}}));
+ document.querySelectorAll("[data-d]").forEach(c=>c.addEventListener("change",()=>{done[c.dataset.d]=c.checked;try{localStorage.setItem("gtr-done",JSON.stringify(done))}catch(e){}upd()}));
+}
+// ---------- Idioma ----------
+function pick(){let q="";try{q=new URLSearchParams(location.search).get("lang")||""}catch(e){}
+ let saved="";try{saved=localStorage.getItem("gtr-lang")||""}catch(e){}
+ const nav=(navigator.language||"es").slice(0,2);
+ return [q,saved,nav].find(x=>UI[x])||"es"}
+lang=pick();
+document.querySelectorAll("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("gtr-lang",lang)}catch(e){}render()}));
+render();
+addEventListener("claude:export",e=>e.detail.setRows(".songs",SONGS.map(s=>({Song:s.t,Capo:s.capo,Key:keyName(s.k,UI[lang]),BPM:s.bpm,Chords:s.ch.map(c=>LAB[c]||c).join(" "),Progression:s.loop.map(c=>LAB[c]||c).join(" "),Rhythm:RHT[lang][s.r][0],Listen:P+"#"+s.h}))));
+}
+</script>
+</body>
+</html>
